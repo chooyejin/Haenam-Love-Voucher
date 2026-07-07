@@ -1,0 +1,1211 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>반값할인 제외업체</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <style>
+    :root { --bg:#f3fbff; --ink:#203049; --muted:#697890; --line:#d8ecf8; --blue:#4fb3e8; --blue-dark:#2877b7; --soft:#e8f6ff; --warn:#fff3c4; --warn-line:#ffd977; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:"Pretendard","Noto Sans KR",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; background:radial-gradient(circle at 0 0,#dff8ff 0,transparent 28%), var(--bg); color:var(--ink); }
+    .wrap { width:min(1180px, calc(100% - 28px)); margin:0 auto; }
+    header { padding:34px 0 26px; background:linear-gradient(135deg,#77cdf7,#d6f3ff); }
+    h1 { margin:12px 0 0; font-size:clamp(30px,5vw,54px); line-height:1.08; letter-spacing:0; }
+    .subtitle { margin:12px 0 0; max-width:780px; color:rgba(32,48,73,.74); line-height:1.6; }
+    main { padding:20px 0 44px; }
+    .toolbar { display:grid; grid-template-columns:1fr auto; gap:10px; align-items:center; margin-bottom:14px; }
+    input, select { width:100%; min-height:44px; border-radius:12px; border:1px solid var(--line); padding:0 12px; font:inherit; color:var(--ink); background:white; }
+    .grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+    .card { background:white; border:1px solid var(--line); border-radius:14px; overflow:hidden; display:grid; box-shadow:0 10px 24px rgba(72,160,218,.10); }
+    .photo { width:100%; aspect-ratio:16/10; object-fit:cover; background:linear-gradient(135deg,#cdeeff,#fff1b8); }
+    .content { padding:14px; display:grid; gap:8px; }
+    .card h2 { margin:0; font-size:18px; line-height:1.35; }
+    .desc { margin:0; color:#475c74; font-size:14px; line-height:1.55; }
+    .meta { display:flex; flex-wrap:wrap; gap:6px; }
+    .meta span { border-radius:999px; background:#f4f9fd; color:#63809a; padding:5px 8px; font-size:12px; font-weight:800; }
+    .detail { display:grid; gap:4px; color:var(--muted); font-size:13px; line-height:1.45; }
+    .addressLine { display:flex; align-items:flex-start; gap:5px; flex-wrap:wrap; }
+    .notice { background:var(--warn); border:1px solid var(--warn-line); border-radius:14px; padding:14px; margin-bottom:14px; color:#6c5520; line-height:1.55; font-weight:800; }
+    .count { color:var(--muted); font-size:14px; margin:0 0 10px; }
+    .mapBtn { display:inline-flex; align-items:center; justify-content:center; min-height:20px; padding:0 6px; border-radius:999px; background:#f3f6f8; color:#7a8795; text-decoration:none; font-size:10px; font-weight:800; border:1px solid #e0e7ed; white-space:nowrap; }
+    .mapBtn:hover { background:#e9eef3; color:#5e6b78; }
+    .policyGrid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+    .policyCard { background:white; border:1px solid var(--line); border-radius:14px; padding:14px; display:grid; gap:9px; box-shadow:0 10px 24px rgba(72,160,218,.10); }
+    .policyCard h2 { margin:0; font-size:17px; line-height:1.35; }
+    .siteNotice { margin:26px 0 0; padding-top:14px; border-top:1px solid var(--line); color:var(--muted); font-size:12px; line-height:1.6; }
+    @media (max-width:900px) { .policyGrid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    @media (max-width:620px) { .policyGrid { grid-template-columns:1fr; } }
+    @media (max-width:900px) { .grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .toolbar { grid-template-columns:1fr; } }
+    @media (max-width:620px) { .grid { grid-template-columns:1fr; } h1 { font-size:34px; } }
+  </style>
+</head>
+<body>
+  <header><div class="wrap"><h1>반값할인 제외업체</h1><p class="subtitle">반값할인을 받을 수 없는 업체 모음</p></div></header>
+  <main class="wrap"><div class="notice">주의: 아래 업체는 연매출 30억원 초과 등으로 반값할인을 받을 수 없는 제외업체 목록입니다. </div><div class="toolbar"><input id="search" type="search" placeholder="업체명, 주소, 읍면, 업종으로 검색" /><select id="town"><option value="">전체 읍면</option></select></div><p class="count"><strong id="count">0</strong>개 업체</p><section id="cards" class="policyGrid"></section><p class="siteNotice">본 사이트는 해남군 제공 자료를 참고해 제작되었습니다. 일부 오류나 최신 정보 미반영이 있을 수 있으니 참고용으로만 활용해 주세요. 이용으로 인한 문제에 대해 제작자는 책임을 지지 않습니다.</p>
+<script>
+const POLICY_STORES = [
+  {
+    "no": 1,
+    "town": "송지면",
+    "bizNo": "4158200168",
+    "name": "땅끝농업협동조합",
+    "address": "송지면 산정1길 80",
+    "owner": "송영석",
+    "type": "농축수협",
+    "note": "정책상품권 사용 전용 가맹점",
+    "qr": "X"
+  },
+  {
+    "no": 2,
+    "town": "송지면",
+    "bizNo": "4158200168",
+    "name": "땅끝농협하나로마트",
+    "address": "송지면 산정1길 80",
+    "owner": "송영석",
+    "type": "농축수협",
+    "note": "정책상품권 사용 전용 가맹점",
+    "qr": "X"
+  },
+  {
+    "no": 3,
+    "town": "문내면",
+    "bizNo": "4158200149",
+    "name": "문내농업협동조합",
+    "address": "문내면 문내화원로 10",
+    "owner": "김철규",
+    "type": "농축수협",
+    "note": "정책상품권 사용 전용 가맹점",
+    "qr": "X"
+  },
+  {
+    "no": 4,
+    "town": "문내면",
+    "bizNo": "4158213945",
+    "name": "문내농협주유소",
+    "address": "문내면 문내화원로 11",
+    "owner": "김철규",
+    "type": "농축수협",
+    "note": "정책상품권 사용 전용 가맹점",
+    "qr": "X"
+  },
+  {
+    "no": 5,
+    "town": "문내면",
+    "bizNo": "4158210254",
+    "name": "문내농협하나로마트",
+    "address": "문내면 문내화원로 10",
+    "owner": "김철규",
+    "type": "농축수협",
+    "note": "정책상품권 사용 전용 가맹점",
+    "qr": "X"
+  },
+  {
+    "no": 6,
+    "town": "북평면",
+    "bizNo": "4158210384",
+    "name": "북평농업협동조합경제사업장",
+    "address": "북평면 볼무당길 17",
+    "owner": "박순봉",
+    "type": "농축수협",
+    "note": "정책상품권 사용 전용 가맹점",
+    "qr": "X"
+  },
+  {
+    "no": 7,
+    "town": "북평면",
+    "bizNo": "4158210351",
+    "name": "북평농업협동조합주유소",
+    "address": "북평면 백도로 332",
+    "owner": "박순봉",
+    "type": "농축수협",
+    "note": "정책상품권 사용 전용 가맹점",
+    "qr": "X"
+  },
+  {
+    "no": 8,
+    "town": "북평면",
+    "bizNo": "4158210365",
+    "name": "북평농협하나로마트",
+    "address": "북평면 볼무당길 15",
+    "owner": "박순봉",
+    "type": "농축수협",
+    "note": "정책상품권 사용 전용 가맹점",
+    "qr": "X"
+  },
+  {
+    "no": 9,
+    "town": "산이면",
+    "bizNo": "4158214094",
+    "name": "산이농업협동조합(주유소)",
+    "address": "산이면 산이로 1326",
+    "owner": "박정문",
+    "type": "농축수협",
+    "note": "정책상품권 사용 전용 가맹점",
+    "qr": "X"
+  },
+  {
+    "no": 10,
+    "town": "산이면",
+    "bizNo": "4158210220",
+    "name": "산이농협경제사업소",
+    "address": "산이면 비석길 117",
+    "owner": "박정문",
+    "type": "농축수협",
+    "note": "정책상품권 사용 전용 가맹점",
+    "qr": "X"
+  },
+  {
+    "no": 11,
+    "town": "산이면",
+    "bizNo": "4158210235",
+    "name": "산이농협하나로마트",
+    "address": "산이면 비석길 113",
+    "owner": "박정문",
+    "type": "농축수협",
+    "note": "정책상품권 사용 전용 가맹점",
+    "qr": "X"
+  },
+  {
+    "no": 12,
+    "town": "북일면",
+    "bizNo": "7568200512",
+    "name": "옥천농협 깐마늘 가공센터",
+    "address": "북일면 갈두길 38",
+    "owner": "윤치영",
+    "type": "농축수협",
+    "note": "정책상품권 사용 전용 가맹점",
+    "qr": "X"
+  },
+  {
+    "no": 13,
+    "town": "북일면",
+    "bizNo": "4158213848",
+    "name": "옥천농협 북일지점",
+    "address": "북일면 만월길 11",
+    "owner": "윤치영",
+    "type": "농축수협",
+    "note": "정책상품권 사용 전용 가맹점",
+    "qr": "X"
+  },
+  {
+    "no": 14,
+    "town": "북일면",
+    "bizNo": "4158213829",
+    "name": "옥천농협 북일지점 하나로마트",
+    "address": "북일면 만월길 11",
+    "owner": "윤치영",
+    "type": "농축수협",
+    "note": "정책상품권 사용 전용 가맹점",
+    "qr": "X"
+  },
+  {
+    "no": 15,
+    "town": "삼산면",
+    "bizNo": "4158209330",
+    "name": "옥천농협 삼산지점",
+    "address": "삼산면 고산로 512",
+    "owner": "윤치영",
+    "type": "농축수협",
+    "note": "정책상품권 사용 전용 가맹점",
+    "qr": "X"
+  },
+  {
+    "no": 16,
+    "town": "삼산면",
+    "bizNo": "4158209330",
+    "name": "옥천농협 삼산지점 하나로마트",
+    "address": "삼산면 고산로 512",
+    "owner": "윤치영",
+    "type": "농축수협",
+    "note": "정책상품권 사용 전용 가맹점",
+    "qr": "X"
+  },
+  {
+    "no": 17,
+    "town": "옥천면",
+    "bizNo": "4158210521",
+    "name": "옥천농협경제사업장",
+    "address": "옥천면 해강로 30",
+    "owner": "윤치영",
+    "type": "농축수협",
+    "note": "정책상품권 사용 전용 가맹점",
+    "qr": "X"
+  },
+  {
+    "no": 18,
+    "town": "옥천면",
+    "bizNo": "4158210763",
+    "name": "옥천농협주유소",
+    "address": "옥천면 해남로 378",
+    "owner": "윤치영",
+    "type": "농축수협",
+    "note": "정책상품권 사용 전용 가맹점",
+    "qr": "X"
+  },
+  {
+    "no": 19,
+    "town": "옥천면",
+    "bizNo": "4158200080",
+    "name": "옥천농협하나로마트",
+    "address": "옥천면 해강로 6",
+    "owner": "윤치영",
+    "type": "농축수협",
+    "note": "정책상품권 사용 전용 가맹점",
+    "qr": "X"
+  },
+  {
+    "no": 20,
+    "town": "해남읍",
+    "bizNo": "4158200310",
+    "name": "해남군수산업협동조합",
+    "address": "해남읍 땅끝대로 141",
+    "owner": "김성주",
+    "type": "농축수협",
+    "note": "정책상품권 사용 전용 가맹점",
+    "qr": "X"
+  },
+  {
+    "no": 21,
+    "town": "마산면",
+    "bizNo": "8188200464",
+    "name": "해남군수산업협동조합 수산식품가공사업단",
+    "address": "마산면 식품특화단지길 27",
+    "owner": "김현호",
+    "type": "농축수협",
+    "note": "정책상품권 사용 전용 가맹점",
+    "qr": "X"
+  },
+  {
+    "no": 22,
+    "town": "해남읍",
+    "bizNo": "4158200310",
+    "name": "해남군수산업협동조합(유류사업과)",
+    "address": "해남읍 땅끝대로 141",
+    "owner": "김성주",
+    "type": "농축수협",
+    "note": "정책상품권 사용 전용 가맹점",
+    "qr": "X"
+  },
+  {
+    "no": 23,
+    "town": "해남읍",
+    "bizNo": "4158200310",
+    "name": "해남군수산업협동조합(자재사업과)",
+    "address": "해남읍 땅끝대로 141",
+    "owner": "김성주",
+    "type": "농축수협",
+    "note": "정책상품권 사용 전용 가맹점",
+    "qr": "X"
+  },
+  {
+    "no": 24,
+    "town": "해남읍",
+    "bizNo": "4158210462",
+    "name": "해남농협경제사업소",
+    "address": "해남읍 땅끝대로 106",
+    "owner": "장승영",
+    "type": "농축수협",
+    "note": "정책상품권 사용 전용 가맹점",
+    "qr": "X"
+  },
+  {
+    "no": 25,
+    "town": "마산면",
+    "bizNo": "4158209233",
+    "name": "해남농협마산지점",
+    "address": "마산면 마산로 398",
+    "owner": "장승영",
+    "type": "농축수협",
+    "note": "정책상품권 사용 전용 가맹점",
+    "qr": "X"
+  },
+  {
+    "no": 26,
+    "town": "마산면",
+    "bizNo": "4158209233",
+    "name": "해남농협마산지점주유소",
+    "address": "마산면 마산로 398",
+    "owner": "장승영",
+    "type": "농축수협",
+    "note": "정책상품권 사용 전용 가맹점",
+    "qr": "X"
+  },
+  {
+    "no": 27,
+    "town": "해남읍",
+    "bizNo": "4158210439",
+    "name": "해남농협주유소",
+    "address": "해남읍 남부순환로 64",
+    "owner": "장승영",
+    "type": "농축수협",
+    "note": "정책상품권 사용 전용 가맹점",
+    "qr": "X"
+  },
+  {
+    "no": 28,
+    "town": "해남읍",
+    "bizNo": "4158210443",
+    "name": "해남농협하나로마트",
+    "address": "해남읍 남부순환로 86",
+    "owner": "장승영",
+    "type": "농축수협",
+    "note": "정책상품권 사용 전용 가맹점",
+    "qr": "X"
+  },
+  {
+    "no": 29,
+    "town": "해남읍",
+    "bizNo": "4158200474",
+    "name": "해남진도축협",
+    "address": "해남읍 홍교로 64",
+    "owner": "한종회",
+    "type": "농축수협",
+    "note": "정책상품권 사용 전용 가맹점",
+    "qr": "X"
+  },
+  {
+    "no": 30,
+    "town": "해남읍",
+    "bizNo": "4158207045",
+    "name": "해남진도축협 고도하나로마트",
+    "address": "해남읍 중앙2로 116",
+    "owner": "한종회",
+    "type": "농축수협",
+    "note": "정책상품권 사용 전용 가맹점",
+    "qr": "X"
+  },
+  {
+    "no": 31,
+    "town": "해남읍",
+    "bizNo": "4158213310",
+    "name": "해남진도축협 섬유질사료공장",
+    "address": "해남읍 호교길 73-153",
+    "owner": "한종회",
+    "type": "농축수협",
+    "note": "정책상품권 사용 전용 가맹점",
+    "qr": "X"
+  },
+  {
+    "no": 32,
+    "town": "해남읍",
+    "bizNo": "4158209422",
+    "name": "해남진도축협 해리하나로마트",
+    "address": "해남읍 남부순환로 17",
+    "owner": "한종회",
+    "type": "농축수협",
+    "note": "정책상품권 사용 전용 가맹점",
+    "qr": "X"
+  },
+  {
+    "no": 33,
+    "town": "현산면",
+    "bizNo": "4158200173",
+    "name": "현산농업협동조합",
+    "address": "현산면 현산북평로 110",
+    "owner": "강성호",
+    "type": "농축수협",
+    "note": "정책상품권 사용 전용 가맹점",
+    "qr": "X"
+  },
+  {
+    "no": 34,
+    "town": "현산면",
+    "bizNo": "4158214508",
+    "name": "현산농협주유소",
+    "address": "현산면 땅끝대로 1711",
+    "owner": "강성호",
+    "type": "농축수협",
+    "note": "정책상품권 사용 전용 가맹점",
+    "qr": "X"
+  },
+  {
+    "no": 35,
+    "town": "화산면",
+    "bizNo": "4158210332",
+    "name": "화산농업협동조합",
+    "address": "화산면 마명길 4",
+    "owner": "오상진",
+    "type": "농축수협",
+    "note": "정책상품권 사용 전용 가맹점",
+    "qr": "X"
+  },
+  {
+    "no": 36,
+    "town": "화산면",
+    "bizNo": "4158210313",
+    "name": "화산농협하나로마트",
+    "address": "화산면 해남화산로 1045",
+    "owner": "오상진",
+    "type": "농축수협",
+    "note": "정책상품권 사용 전용 가맹점",
+    "qr": "X"
+  },
+  {
+    "no": 37,
+    "town": "화원면",
+    "bizNo": "4158200154",
+    "name": "화원농업협동조합",
+    "address": "화원면 신평리길 2",
+    "owner": "김복철",
+    "type": "농축수협",
+    "note": "정책상품권 사용 전용 가맹점",
+    "qr": "X"
+  },
+  {
+    "no": 38,
+    "town": "화원면",
+    "bizNo": "4158209252",
+    "name": "화원농협김치가공공장",
+    "address": "화원면 관광레저로 1255",
+    "owner": "김복철",
+    "type": "농축수협",
+    "note": "정책상품권 사용 전용 가맹점",
+    "qr": "X"
+  },
+  {
+    "no": 39,
+    "town": "화원면",
+    "bizNo": "4158210176",
+    "name": "화원농협주유소",
+    "address": "화원면 신평리길 2",
+    "owner": "김복철",
+    "type": "농축수협",
+    "note": "정책상품권 사용 전용 가맹점",
+    "qr": "X"
+  },
+  {
+    "no": 40,
+    "town": "화원면",
+    "bizNo": "4158210161",
+    "name": "화원농협하나로마트",
+    "address": "화원면 청용길 39",
+    "owner": "김복철",
+    "type": "농축수협",
+    "note": "정책상품권 사용 전용 가맹점",
+    "qr": "X"
+  },
+  {
+    "no": 41,
+    "town": "황산면",
+    "bizNo": "4158210119",
+    "name": "황산농협경제사업장",
+    "address": "황산면 명량로 1604",
+    "owner": "김경채",
+    "type": "농축수협",
+    "note": "정책상품권 사용 전용 가맹점",
+    "qr": "X"
+  },
+  {
+    "no": 42,
+    "town": "황산면",
+    "bizNo": "4158213611",
+    "name": "황산농협주유소",
+    "address": "황산면 명량로 1604",
+    "owner": "김경채",
+    "type": "농축수협",
+    "note": "정책상품권 사용 전용 가맹점",
+    "qr": "X"
+  },
+  {
+    "no": 43,
+    "town": "황산면",
+    "bizNo": "4158210104",
+    "name": "황산농협하나로마트",
+    "address": "황산면 시등로 79",
+    "owner": "김경채",
+    "type": "농축수협",
+    "note": "정책상품권 사용 전용 가맹점",
+    "qr": "X"
+  },
+  {
+    "no": 1,
+    "town": "해남읍",
+    "bizNo": "4158145891",
+    "name": "가자영농조합법인",
+    "address": "해남읍 남부순환로 245",
+    "owner": "이희정",
+    "type": "농어업법인",
+    "note": "정책상품권 사용 전용 가맹점",
+    "qr": "X"
+  },
+  {
+    "no": 2,
+    "town": "옥천면",
+    "bizNo": "4158127253",
+    "name": "강산이야기 영농조합법인",
+    "address": "옥천면 농공단지길 59",
+    "owner": "강경채",
+    "type": "농어업법인",
+    "note": "정책상품권 사용 전용 가맹점",
+    "qr": "X"
+  },
+  {
+    "no": 3,
+    "town": "해남읍",
+    "bizNo": "5859001419",
+    "name": "과일왕(fruit_king)",
+    "address": "해남읍 남부순환로 228",
+    "owner": "박명훈",
+    "type": "도소매업",
+    "note": "정책상품권 사용 전용 가맹점",
+    "qr": "X"
+  },
+  {
+    "no": 4,
+    "town": "해남읍",
+    "bizNo": "5358102575",
+    "name": "국동기계",
+    "address": "해남읍 읍학동길 2",
+    "owner": "고려승",
+    "type": "제조업",
+    "note": "정책상품권 사용 전용 가맹점",
+    "qr": "X"
+  },
+  {
+    "no": 5,
+    "town": "해남읍",
+    "bizNo": "4101943488",
+    "name": "국제종합기계해남군대리점",
+    "address": "해남읍 읍학동길 2",
+    "owner": "고려승",
+    "type": "도소매업",
+    "note": "정책상품권 사용 전용 가맹점",
+    "qr": "X"
+  },
+  {
+    "no": 6,
+    "town": "해남읍",
+    "bizNo": "4991400089",
+    "name": "금강약국",
+    "address": "해남읍 해남로 45-1",
+    "owner": "나대성",
+    "type": "병의원약국",
+    "note": "정책상품권 사용 전용 가맹점",
+    "qr": "X"
+  },
+  {
+    "no": 7,
+    "town": "해남읍",
+    "bizNo": "4158145950",
+    "name": "금하스틸",
+    "address": "해남읍 해남화산로 187",
+    "owner": "김형옥",
+    "type": "제조업",
+    "note": "정책상품권 사용 전용 가맹점",
+    "qr": "X"
+  },
+  {
+    "no": 8,
+    "town": "해남읍",
+    "bizNo": "4118185722",
+    "name": "꿈과희망",
+    "address": "해남읍 남부순환로 37",
+    "owner": "김옥애",
+    "type": "도소매업",
+    "note": "정책상품권 사용 전용 가맹점",
+    "qr": "X"
+  },
+  {
+    "no": 9,
+    "town": "해남읍",
+    "bizNo": "4158117508",
+    "name": "남일",
+    "address": "해남읍 안동길 12",
+    "owner": "김병표",
+    "type": "제조업",
+    "note": "정책상품권 사용 전용 가맹점",
+    "qr": "X"
+  },
+  {
+    "no": 10,
+    "town": "문내면",
+    "bizNo": "2773400153",
+    "name": "대성산업",
+    "address": "문내면 동영길 35-1",
+    "owner": "오승환",
+    "type": "도소매업",
+    "note": "정책상품권 사용 전용 가맹점",
+    "qr": "X"
+  },
+  {
+    "no": 11,
+    "town": "북평면",
+    "bizNo": "4108640256",
+    "name": "대창석유직영남창주유소",
+    "address": "북평면 현산북평로 1139",
+    "owner": "고재관",
+    "type": "주유소",
+    "note": "정책상품권 사용 전용 가맹점",
+    "qr": "X"
+  },
+  {
+    "no": 12,
+    "town": "해남읍",
+    "bizNo": "2600401759",
+    "name": "대흥주유소",
+    "address": "해남읍 남부순환로 38",
+    "owner": "김문철",
+    "type": "주유소",
+    "note": "정책상품권 사용 전용 가맹점",
+    "qr": "X"
+  },
+  {
+    "no": 13,
+    "town": "송지면",
+    "bizNo": "6418600746",
+    "name": "땅끝일번가전복",
+    "address": "송지면 땅끝해안로 1737",
+    "owner": "박기환",
+    "type": "도소매업",
+    "note": "정책상품권 사용 전용 가맹점",
+    "qr": "X"
+  },
+  {
+    "no": 14,
+    "town": "현산면",
+    "bizNo": "4158129514",
+    "name": "땅끝황토친환경 영농조합법인",
+    "address": "현산면 땅끝대로 1392",
+    "owner": "윤영식",
+    "type": "농어업법인",
+    "note": "정책상품권 사용 전용 가맹점",
+    "qr": "X"
+  },
+  {
+    "no": 15,
+    "town": "옥천면",
+    "bizNo": "2688603290",
+    "name": "만남주유소",
+    "address": "옥천면 공룡대로 3888",
+    "owner": "박경조",
+    "type": "주유소",
+    "note": "정책상품권 사용 전용 가맹점",
+    "qr": "X"
+  },
+  {
+    "no": 16,
+    "town": "북평면",
+    "bizNo": "4158138560",
+    "name": "민희수산영어조합법인",
+    "address": "북평면 땅끝해안로 4009",
+    "owner": "이정호",
+    "type": "농어업법인",
+    "note": "정책상품권 사용 전용 가맹점",
+    "qr": "X"
+  },
+  {
+    "no": 17,
+    "town": "해남읍",
+    "bizNo": "4158100948",
+    "name": "부농원",
+    "address": "해남읍 중앙2로 117",
+    "owner": "이정운",
+    "type": "도소매업",
+    "note": "정책상품권 사용 전용 가맹점",
+    "qr": "X"
+  },
+  {
+    "no": 18,
+    "town": "해남읍",
+    "bizNo": "1468503071",
+    "name": "삼성전자와이케이 해남점",
+    "address": "해남읍 남부순환로 134",
+    "owner": "이용국",
+    "type": "도소매업",
+    "note": "정책상품권 사용 전용 가맹점",
+    "qr": "O"
+  },
+  {
+    "no": 19,
+    "town": "해남읍",
+    "bizNo": "4150226754",
+    "name": "삼진식자재도매물류센터",
+    "address": "해남읍 읍관동길 19",
+    "owner": "김한용",
+    "type": "도소매업",
+    "note": "정책상품권 사용 전용 가맹점",
+    "qr": "O"
+  },
+  {
+    "no": 20,
+    "town": "해남읍",
+    "bizNo": "4158130215",
+    "name": "새봄영농조합법인",
+    "address": "해남읍 용머리길 14",
+    "owner": "박범재",
+    "type": "농어업법인",
+    "note": "정책상품권 사용 전용 가맹점",
+    "qr": "X"
+  },
+  {
+    "no": 21,
+    "town": "마산면",
+    "bizNo": "4158212043",
+    "name": "소망의료재단가나안요양병원",
+    "address": "마산면 마산로 433-15",
+    "owner": "박영남",
+    "type": "병의원약국",
+    "note": "정책상품권 사용 전용 가맹점",
+    "qr": "X"
+  },
+  {
+    "no": 22,
+    "town": "산이면",
+    "bizNo": "4158137519",
+    "name": "솔라시도골프앤빌리지주식회사",
+    "address": "산이면 산이로 2247, 구성리 659",
+    "owner": "남명식",
+    "type": "개인서비스업",
+    "note": "정책상품권 사용 전용 가맹점",
+    "qr": "X"
+  },
+  {
+    "no": 23,
+    "town": "해남읍",
+    "bizNo": "1768701874",
+    "name": "신대동",
+    "address": "해남읍 용머리길 8",
+    "owner": "서재우",
+    "type": "농어업법인",
+    "note": "정책상품권 사용 전용 가맹점",
+    "qr": "X"
+  },
+  {
+    "no": 24,
+    "town": "해남읍",
+    "bizNo": "4150648718",
+    "name": "얀마농기계해남대리점",
+    "address": "해남읍 남부순환로 195-8",
+    "owner": "이정곤",
+    "type": "도소매업",
+    "note": "정책상품권 사용 전용 가맹점",
+    "qr": "X"
+  },
+  {
+    "no": 25,
+    "town": "해남읍",
+    "bizNo": "1298122380",
+    "name": "엘지전자 ㈜하이프라자",
+    "address": "해남군 해남읍 남부순환로 163",
+    "owner": "박래원",
+    "type": "도소매업",
+    "note": "정책상품권 사용 전용 가맹점",
+    "qr": "X"
+  },
+  {
+    "no": 26,
+    "town": "옥천면",
+    "bizNo": "4150729663",
+    "name": "영신주유소",
+    "address": "옥천면 공룡대로 3708",
+    "owner": "김경화",
+    "type": "주유소",
+    "note": "정책상품권 사용 전용 가맹점",
+    "qr": "X"
+  },
+  {
+    "no": 27,
+    "town": "문내면",
+    "bizNo": "4158141556",
+    "name": "완도수산영어조합법인",
+    "address": "문내면 관광레저로 61",
+    "owner": "신동명",
+    "type": "농어업법인",
+    "note": "정책상품권 사용 전용 가맹점",
+    "qr": "X"
+  },
+  {
+    "no": 28,
+    "town": "해남읍",
+    "bizNo": "4158103867",
+    "name": "월드전자",
+    "address": "해남읍 중앙1로 2",
+    "owner": "박미선",
+    "type": "도소매업",
+    "note": "정책상품권 사용 전용 가맹점",
+    "qr": "X"
+  },
+  {
+    "no": 29,
+    "town": "해남읍",
+    "bizNo": "2848100801",
+    "name": "인산건재",
+    "address": "해남읍 땅끝대로 103-3",
+    "owner": "정은희",
+    "type": "제조업",
+    "note": "정책상품권 사용 전용 가맹점",
+    "qr": "X"
+  },
+  {
+    "no": 30,
+    "town": "삼산면",
+    "bizNo": "4158118657",
+    "name": "인수영농조합법인",
+    "address": "삼산면 고산로 377",
+    "owner": "김인수",
+    "type": "농어업법인",
+    "note": "정책상품권 사용 전용 가맹점",
+    "qr": "X"
+  },
+  {
+    "no": 31,
+    "town": "해남읍",
+    "bizNo": "7598500152",
+    "name": "인정세무법인 해남지사",
+    "address": "해남읍 남부순환로 3, 3층",
+    "owner": "이동제",
+    "type": "개인서비스업",
+    "note": "정책상품권 사용 전용 가맹점",
+    "qr": "X"
+  },
+  {
+    "no": 32,
+    "town": "북평면",
+    "bizNo": "4158113574",
+    "name": "일강레미콘",
+    "address": "북평면 땅끝해안로 4143",
+    "owner": "박용준",
+    "type": "제조업",
+    "note": "정책상품권 사용 전용 가맹점",
+    "qr": "X"
+  },
+  {
+    "no": 33,
+    "town": "옥천면",
+    "bizNo": "6031593369",
+    "name": "정문약국",
+    "address": "옥천면 해남로 594",
+    "owner": "민웅기",
+    "type": "병의원약국",
+    "note": "정책상품권 사용 전용 가맹점",
+    "qr": "X"
+  },
+  {
+    "no": 34,
+    "town": "해남읍",
+    "bizNo": "4158110844",
+    "name": "조양영농조합법인",
+    "address": "해남읍 땅끝대로 41",
+    "owner": "박찬재",
+    "type": "농어업법인",
+    "note": "정책상품권 사용 전용 가맹점",
+    "qr": "X"
+  },
+  {
+    "no": 35,
+    "town": "옥천면",
+    "bizNo": "7758100078",
+    "name": "좋은㈜",
+    "address": "옥천면 용동길 133",
+    "owner": "오영동",
+    "type": "농어업법인",
+    "note": "정책상품권 사용 전용 가맹점",
+    "qr": "X"
+  },
+  {
+    "no": 36,
+    "town": "해남읍",
+    "bizNo": "4158153557",
+    "name": "좋은주유소",
+    "address": "해남읍 명량로 2904",
+    "owner": "오영동",
+    "type": "주유소",
+    "note": "정책상품권 사용 전용 가맹점",
+    "qr": "X"
+  },
+  {
+    "no": 37,
+    "town": "해남읍",
+    "bizNo": "4778600408",
+    "name": "창문나라",
+    "address": "해남읍 고산로 82-30",
+    "owner": "한승헌",
+    "type": "도소매업",
+    "note": "정책상품권 사용 전용 가맹점",
+    "qr": "X"
+  },
+  {
+    "no": 38,
+    "town": "해남읍",
+    "bizNo": "4158154105",
+    "name": "태양영농조합법인",
+    "address": "해남읍 고산로 89",
+    "owner": "이병현",
+    "type": "농어업법인",
+    "note": "정책상품권 사용 전용 가맹점",
+    "qr": "X"
+  },
+  {
+    "no": 39,
+    "town": "계곡면",
+    "bizNo": "4158146492",
+    "name": "티젠 농업회사법인",
+    "address": "계곡면 대운길 80-23",
+    "owner": "김종태",
+    "type": "농어업법인",
+    "note": "정책상품권 사용 전용 가맹점",
+    "qr": "X"
+  },
+  {
+    "no": 40,
+    "town": "화원면",
+    "bizNo": "8718701469",
+    "name": "파인비치",
+    "address": "화원면 시아로 224",
+    "owner": "이화영",
+    "type": "개인서비스업",
+    "note": "정책상품권 사용 전용 가맹점",
+    "qr": "X"
+  },
+  {
+    "no": 41,
+    "town": "계곡면",
+    "bizNo": "4158119049",
+    "name": "평화에너지",
+    "address": "계곡면 공룡대로 4163",
+    "owner": "소성웅",
+    "type": "도소매업",
+    "note": "정책상품권 사용 전용 가맹점",
+    "qr": "X"
+  },
+  {
+    "no": 42,
+    "town": "계곡면",
+    "bizNo": "4158519673",
+    "name": "포시즌주유소",
+    "address": "계곡면 공룡대로 4340",
+    "owner": "박경남",
+    "type": "주유소",
+    "note": "정책상품권 사용 전용 가맹점",
+    "qr": "X"
+  },
+  {
+    "no": 43,
+    "town": "옥천면",
+    "bizNo": "4158212174",
+    "name": "해남고구마생산자협회",
+    "address": "옥천면 신계길 65-20",
+    "owner": "윤상기",
+    "type": "농어업법인",
+    "note": "정책상품권 사용 전용 가맹점",
+    "qr": "X"
+  },
+  {
+    "no": 44,
+    "town": "해남읍",
+    "bizNo": "4158139098",
+    "name": "해남고구마식품㈜",
+    "address": "해남읍 부흥길 59-43",
+    "owner": "김남욱",
+    "type": "농어업법인",
+    "note": "정책상품권 사용 전용 가맹점",
+    "qr": "X"
+  },
+  {
+    "no": 45,
+    "town": "해남읍",
+    "bizNo": "4158200469",
+    "name": "해남군산림조합(나무시장)",
+    "address": "해남읍 고산로 8",
+    "owner": "박동인",
+    "type": "산림조합",
+    "note": "정책상품권 사용 전용 가맹점",
+    "qr": "X"
+  },
+  {
+    "no": 46,
+    "town": "해남읍",
+    "bizNo": "4158200469",
+    "name": "해남군산림조합(장례식장)",
+    "address": "해남읍 신안길 2-22",
+    "owner": "박동인",
+    "type": "산림조합",
+    "note": "정책상품권 사용 전용 가맹점",
+    "qr": "X"
+  },
+  {
+    "no": 47,
+    "town": "해남읍",
+    "bizNo": "4150768593",
+    "name": "해남김안과의원",
+    "address": "해남읍 남부순환로 2",
+    "owner": "김봉현",
+    "type": "병의원약국",
+    "note": "정책상품권 사용 전용 가맹점",
+    "qr": "X"
+  },
+  {
+    "no": 48,
+    "town": "해남읍",
+    "bizNo": "4150478386",
+    "name": "해남뷰티스피부과",
+    "address": "해남읍 중앙1로 2",
+    "owner": "하상근",
+    "type": "병의원약국",
+    "note": "정책상품권 사용 전용 가맹점",
+    "qr": "X"
+  },
+  {
+    "no": 49,
+    "town": "옥천면",
+    "bizNo": "4159055955",
+    "name": "해남우리종합병원",
+    "address": "옥천면 해남로 597",
+    "owner": "김옥민",
+    "type": "병의원약국",
+    "note": "정책상품권 사용 전용 가맹점",
+    "qr": "X"
+  },
+  {
+    "no": 50,
+    "town": "해남읍",
+    "bizNo": "4554501253",
+    "name": "해남전자",
+    "address": "해남군 해남읍 남부순환로 134",
+    "owner": "이용국",
+    "type": "도소매업",
+    "note": "정책상품권 사용 전용 가맹점",
+    "qr": "O"
+  },
+  {
+    "no": 51,
+    "town": "해남읍",
+    "bizNo": "4240503168",
+    "name": "해남중앙판넬",
+    "address": "해남읍 땅끝대로 7",
+    "owner": "조경미",
+    "type": "도소매업",
+    "note": "정책상품권 사용 전용 가맹점",
+    "qr": "X"
+  },
+  {
+    "no": 52,
+    "town": "해남읍",
+    "bizNo": "4159033946",
+    "name": "해남한국병원",
+    "address": "해남읍 중앙2로 123",
+    "owner": "윤선용 외 1인",
+    "type": "병의원약국",
+    "note": "정책상품권 사용 전용 가맹점",
+    "qr": "X"
+  },
+  {
+    "no": 53,
+    "town": "황산면",
+    "bizNo": "6398502778",
+    "name": "해민 해남공룡 뮤지엄샵",
+    "address": "해남군 황산면 공룡박물관길 234, 해남공룡박물관 내",
+    "owner": "이재민",
+    "type": "도소매업",
+    "note": "정책상품권 사용 전용 가맹점",
+    "qr": "X"
+  },
+  {
+    "no": 54,
+    "town": "옥천면",
+    "bizNo": "4158135224",
+    "name": "해원",
+    "address": "옥천면 농공단지길 30",
+    "owner": "심기형",
+    "type": "도소매업",
+    "note": "정책상품권 사용 전용 가맹점",
+    "qr": "X"
+  },
+  {
+    "no": 55,
+    "town": "해남읍",
+    "bizNo": "7738700394",
+    "name": "해찬",
+    "address": "해남읍 땅끝대로 41",
+    "owner": "박찬재",
+    "type": "도소매업",
+    "note": "정책상품권 사용 전용 가맹점",
+    "qr": "X"
+  },
+  {
+    "no": 56,
+    "town": "화산면",
+    "bizNo": "7288802007",
+    "name": "해창주조장(주)농업회사법인",
+    "address": "화산면 해창길 1",
+    "owner": "오소라",
+    "type": "농어업법인",
+    "note": "정책상품권 사용 전용 가맹점",
+    "qr": "X"
+  },
+  {
+    "no": 57,
+    "town": "해남읍",
+    "bizNo": "4158200659",
+    "name": "행촌의료재단 해남종합병원",
+    "address": "해남읍 해남로 45",
+    "owner": "김은숙",
+    "type": "병의원약국",
+    "note": "정책상품권 사용 전용 가맹점",
+    "qr": "X"
+  },
+  {
+    "no": 58,
+    "town": "해남읍",
+    "bizNo": "4158518621",
+    "name": "현대오일뱅크 ㈜직영 천지주유소",
+    "address": "해남읍 해남화산로 139",
+    "owner": "강달호",
+    "type": "주유소",
+    "note": "정책상품권 사용 전용 가맹점",
+    "qr": "X"
+  },
+  {
+    "no": 59,
+    "town": "해남읍",
+    "bizNo": "1668801874",
+    "name": "현대친환경 농업회사법인",
+    "address": "해남읍 동초길 68",
+    "owner": "김성진",
+    "type": "농어업법인",
+    "note": "정책상품권 사용 전용 가맹점",
+    "qr": "X"
+  },
+  {
+    "no": 60,
+    "town": "해남읍",
+    "bizNo": "4159200245",
+    "name": "호남산업",
+    "address": "해남읍 읍관동길 27",
+    "owner": "박옥례",
+    "type": "제조업",
+    "note": "정책상품권 사용 전용 가맹점",
+    "qr": "X"
+  },
+  {
+    "no": 61,
+    "town": "해남읍",
+    "bizNo": "4150663359",
+    "name": "호남주유소",
+    "address": "해남읍 남부순환로 102",
+    "owner": "윤대하",
+    "type": "주유소",
+    "note": "정책상품권 사용 전용 가맹점",
+    "qr": "X"
+  }
+];
+const $ = id => document.getElementById(id);
+const norm = v => String(v || '').toLowerCase().replace(/\s+/g,' ').trim();
+const esc = s => String(s || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]));
+const kakaoRoute = x => `https://map.kakao.com/link/search/${encodeURIComponent(`${x.name} ${x.address || '해남군'}`.trim())}`;
+function init(){
+  [...new Set(POLICY_STORES.map(x=>x.town))].sort((a,b)=>a.localeCompare(b,'ko')).forEach(v=>{ const o=document.createElement('option'); o.value=v; o.textContent=v; $('town').appendChild(o); });
+  $('search').addEventListener('input', render); $('town').addEventListener('change', render); render();
+}
+function render(){
+  const q=norm($('search').value); const town=$('town').value;
+  const rows=POLICY_STORES.filter(x=>(!town||x.town===town)&&(!q||norm(Object.values(x).join(' ')).includes(q)));
+  $('count').textContent=rows.length.toLocaleString('ko-KR');
+  $('cards').innerHTML=rows.map(x=>`<article class="policyCard"><div class="meta"><span>${esc(x.town)}</span><span>${esc(x.type)}</span><span>QR ${esc(x.qr)}</span></div><h2>${esc(x.name)}</h2><div class="detail"><span class="addressLine"><span>주소: ${esc(x.address)}</span><a class="mapBtn" href="${kakaoRoute(x)}" target="_blank" rel="noopener noreferrer">길찾기</a></span>${x.note?`<span>비고: ${esc(x.note)}</span>`:''}</div></article>`).join('') || '<div class="notice">검색 결과가 없어요.</div>';
+}
+init();
+</script></main>
+</body>
+</html>
